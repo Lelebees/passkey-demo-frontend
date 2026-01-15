@@ -2,11 +2,10 @@
     import {onMount} from "svelte";
 
     async function isPasskeyAutofillAvailable(): Promise<boolean> {
-        if ((typeof window.PublicKeyCredential !== 'undefined'
-            && typeof window.PublicKeyCredential.isConditionalMediationAvailable === 'function')) {
-            return await PublicKeyCredential.isConditionalMediationAvailable();
+        if (typeof window.PublicKeyCredential === 'undefined' || typeof window.PublicKeyCredential.isConditionalMediationAvailable !== 'function') {
+            return false;
         }
-        return false;
+        return await PublicKeyCredential.isConditionalMediationAvailable();
 
     }
 
@@ -53,10 +52,64 @@
     <meta name="description" content="Passkey-only login page for a svelte demo app"/>
 </svelte:head>
 
-<h1>Welcome to Lele's passkey demo!</h1>
-<form method="POST">
-    <label for="usernameInput">Username: </label>
-    <input type="text" placeholder="username" id="usernameInput" autocomplete="username webauthn">
-    <button type="submit">Sign in with passkey</button>
-</form>
-<a href="./sign-up">Sign up</a>
+<h1>Welcome to the future of Authentication</h1>
+
+<div class="main-container">
+    <form method="POST">
+        <label for="usernameInput" hidden>Username: </label>
+        <input type="text" placeholder="username" id="usernameInput" autocomplete="username webauthn" hidden>
+        <button class="button active" type="submit">Log in</button>
+    </form>
+    <a class="button" href="./sign-up">Sign up</a>
+    <a href="./passkey-reset">Lost passkey?</a>
+</div>
+
+<style>
+    .main-container {
+        margin: auto;
+        width: max(200px, 30%);
+        padding: 30px;
+        border: darkgrey solid 3px;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        background: white;
+    }
+
+    .button {
+        font-size: 16px;
+        width: max(100px, 6vw);
+        height: max(45px, 1vh);
+        border-radius: 5px;
+        border: darkgrey solid 3px;
+        text-align: center;
+    }
+
+    .button:hover {
+        background: lightgray;
+    }
+
+    a.button {
+        color: black;
+        text-decoration: none;
+        line-height: max(40px, 1vh);
+    }
+
+    .active {
+        background: green;
+        border-color: forestgreen;
+        color: white;
+    }
+
+    .active:hover {
+        background: darkgreen;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+    }
+</style>
