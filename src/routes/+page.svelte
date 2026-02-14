@@ -65,51 +65,5 @@
 </div>
 
 <style>
-    .main-container {
-        margin: auto;
-        width: max(200px, 30%);
-        padding: 30px;
-        border: darkgrey solid 3px;
-        border-radius: 5px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-        background: white;
-    }
 
-    .button {
-        font-size: 16px;
-        width: max(100px, 6vw);
-        height: max(45px, 1vh);
-        border-radius: 5px;
-        border: darkgrey solid 3px;
-        text-align: center;
-    }
-
-    .button:hover {
-        background: lightgray;
-    }
-
-    a.button {
-        color: black;
-        text-decoration: none;
-        line-height: max(40px, 1vh);
-    }
-
-    .active {
-        background: green;
-        border-color: forestgreen;
-        color: white;
-    }
-
-    .active:hover {
-        background: darkgreen;
-    }
-
-    h1 {
-        text-align: center;
-        color: white;
-    }
 </style>

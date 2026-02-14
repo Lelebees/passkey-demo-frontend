@@ -1,0 +1,103 @@
+@property --primary-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --secondary-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --tertiary-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --primary-background-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --secondary-background-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --tertiary-background-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --on-primary-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --on-secondary-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --on-tertiary-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --primary-color-accent {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --secondary-color-accent {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --tertiary-color-accent {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --on-primary-background-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --on-secondary-background-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+@property --on-tertiary-background-color {
+    syntax: "<color>";
+    initial-value: unset;
+    inherits: false;
+}
+
+:root{
+    --primary-color: green;
+    --primary-color-accent: forestgreen;
+    --on-primary-color: white;
+    --secondary-color: white;
+    --secondary-color-accent: darkgrey;
+    --on-secondary-color: white;
+
+    --primary-background-color: black;
+    --secondary-background-color: white;
+    --on-primary-background-color: white;
+    --on-secondary-background-color: black;
+}
