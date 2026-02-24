@@ -11,14 +11,18 @@
 
 <h1>Try the future</h1>
 
-<form method="POST" class="main-container" use:enhance={({formElement, formData, action, cancel}) => {
+<form method="POST" class="main-container" use:enhance={() => {
     return async ({result}) => {
         if (result.type === 'success') {
             const pubKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(result.data.options))
-            const request = navigator.credentials.create({publicKey: pubKey})
+            navigator.credentials.create({publicKey: pubKey})
                 .then(credential => fetch("?/finish", {
                     method:"POST",
                     body: JSON.stringify(credential)
+                }))
+                .catch(error => fetch("?/cancel", {
+                    method: "POST",
+                    body: JSON.stringify(error)
                 }))
         }
     }

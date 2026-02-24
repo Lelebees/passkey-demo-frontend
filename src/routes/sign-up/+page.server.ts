@@ -28,8 +28,7 @@ export const actions = {
             return fail(response.status, {email, displayName})
         }
         const body = await response.json()
-        // @ts-ignore
-        cookies.set("session", body.session, {path: "/"})
+        cookies.set("session", body.sessionId, {path: "/"})
         return {success: true, options: JSON.stringify(body.options)}
     },
 
@@ -48,7 +47,7 @@ export const actions = {
         const response = await fetch("http://localhost:8080/authentication/register", {
             method:"PATCH",
             headers: {
-                "Content-Type":"application/json",
+                "Content-Type":"application/x-www-form-urlencoded",
                 "session":sessionId
             },
             body: JSON.stringify(pubKeyCred)
@@ -60,5 +59,23 @@ export const actions = {
         }
 
         redirect(303, "./home")
+    },
+    cancel: async ({cookies}) => {
+        const sessionId = cookies.get("session")
+        if (!sessionId || sessionId === "undefined")
+        {
+            console.warn("no session token was submitted to the endpoint!")
+            return fail(401, {no_session: true})
+        }
+        const response = await fetch("http://localhost:8080/authentication/register/cancel", {
+            method:"POST",
+            headers: {
+                "session": sessionId
+            }
+        })
+        if (response.ok) {
+            cookies.delete("session", {path: "/"})
+            return
+        }
     }
 } satisfies Actions
