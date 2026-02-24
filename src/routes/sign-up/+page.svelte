@@ -16,14 +16,17 @@
         if (result.type === 'success') {
             const pubKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(result.data.options))
             navigator.credentials.create({publicKey: pubKey})
-                .then(credential => fetch("?/finish", {
+                .then(credential => {console.log("success")
+                fetch("?/finish", {
                     method:"POST",
                     body: JSON.stringify(credential)
-                }))
-                .catch(error => fetch("?/cancel", {
+                })})
+                .catch(error => {
+                    console.warn("Caught exception while creating credentials, canceling operation.", error)
+                    fetch("?/cancel", {
                     method: "POST",
                     body: JSON.stringify(error)
-                }))
+                })})
         }
     }
 }} action="?/start">
