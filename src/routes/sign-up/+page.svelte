@@ -1,5 +1,8 @@
 <script lang="ts">
+    import {enhance} from "$app/forms"
+    import type {PageProps} from "./$types";
 
+    let {form}: PageProps = $props()
 </script>
 
 <svelte:head>
@@ -8,8 +11,24 @@
 
 <h1>Try the future</h1>
 
-<form method="POST" class="main-container">
-    <label for="usernameInput" hidden>E-mail address</label>
-    <input type="text" placeholder="email@example.com" id="emailInput" autocomplete="email">
+<form method="POST" class="main-container" use:enhance={({formElement, formData, action, cancel}) => {
+    return async ({result}) => {
+        if (result.type === 'success') {
+            const pubKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(result.data.options))
+            const request = navigator.credentials.create({publicKey: pubKey})
+                .then(credential => fetch("?/finish", {
+                    method:"POST",
+                    body: JSON.stringify(credential)
+                }))
+        }
+    }
+}} action="?/start">
+    {#if form?.missing}<p>Email and display name are required.</p>{/if}
+    <label for="emailInput" hidden>E-mail address</label>
+    <input type="email" placeholder="email@example.com" id="emailInput" name="email" autocomplete="email"
+           value={form?.email ?? ''}>
+    <label for="displayNameInput" hidden>Display name</label>
+    <input type="text" placeholder="What do we call you?" id="displayNameInput" name="displayName"
+           value={form?.displayName ?? ''}>
     <button class="button active" type="submit">Sign up</button>
 </form>

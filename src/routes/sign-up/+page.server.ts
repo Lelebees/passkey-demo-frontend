@@ -1,0 +1,64 @@
+import type {Actions} from "./$types"
+import {fail, redirect} from "@sveltejs/kit";
+
+export function load({cookies}) {
+
+}
+
+export const actions = {
+    start: async ({cookies, request}) => {
+        const data = await request.formData();
+        const email = data.get("email")
+        const displayName = data.get("displayName")
+        if (!email || !displayName) {
+            return fail(400, {email, displayName, missing: true})
+        }
+        const response = await fetch("http://localhost:8080/authentication/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                "email": email,
+                "displayName": displayName
+            })
+        })
+        if (!response.ok) {
+            console.warn(await response.json())
+            return fail(response.status, {email, displayName})
+        }
+        const body = await response.json()
+        // @ts-ignore
+        cookies.set("session", body.session, {path: "/"})
+        return {success: true, options: JSON.stringify(body.options)}
+    },
+
+    finish: async ({cookies, request}) => {
+        const sessionId = cookies.get("session")
+        if (!sessionId)
+        {
+            return fail(401, {no_session: true})
+        }
+        const data = await request.formData()
+        const pubKeyCred = data.get("pubKeyCred")
+        if (!pubKeyCred)
+        {
+            return fail(400, {missing: true})
+        }
+        const response = await fetch("http://localhost:8080/authentication/register", {
+            method:"PATCH",
+            headers: {
+                "Content-Type":"application/json",
+                "session":sessionId
+            },
+            body: JSON.stringify(pubKeyCred)
+        })
+
+        if (!response.ok)
+        {
+            return fail(response.status)
+        }
+
+        redirect(303, "./home")
+    }
+} satisfies Actions
