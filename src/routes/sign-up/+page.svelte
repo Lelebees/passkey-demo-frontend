@@ -16,7 +16,7 @@
         if (result.type === 'success') {
             const pubKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(result.data.options))
             navigator.credentials.create({publicKey: pubKey})
-                .then(credential => {console.log("success")
+                .then(credential => {console.log("Client successfully created credentials.")
                 fetch("?/finish", {
                     method:"POST",
                     body: JSON.stringify(credential)

@@ -34,41 +34,41 @@ export const actions = {
 
     finish: async ({cookies, request}) => {
         const sessionId = cookies.get("session")
-        if (!sessionId)
-        {
+        if (!sessionId) {
             return fail(401, {no_session: true})
         }
-        const data = await request.formData()
-        const pubKeyCred = data.get("pubKeyCred")
-        if (!pubKeyCred)
-        {
+        const data = await request.json()
+        console.log(data)
+        if (!data) {
             return fail(400, {missing: true})
         }
+        console.log("we're doing this")
         const response = await fetch("http://localhost:8080/authentication/register", {
-            method:"PATCH",
+            method: "PATCH",
             headers: {
-                "Content-Type":"application/x-www-form-urlencoded",
-                "session":sessionId
+                "Content-Type": "application/json",
+                "session": sessionId
             },
-            body: JSON.stringify(pubKeyCred)
+            body: JSON.stringify(data)
         })
 
-        if (!response.ok)
-        {
+        if (!response.ok) {
+            console.warn(response.status +": "+ response.statusText +". " + response.body)
             return fail(response.status)
         }
+        const body = await response.json()
+        cookies.set("access_token", body.token, {path: "/"})
 
         redirect(303, "./home")
     },
     cancel: async ({cookies}) => {
         const sessionId = cookies.get("session")
-        if (!sessionId || sessionId === "undefined")
-        {
+        if (!sessionId || sessionId === "undefined") {
             console.warn("no session token was submitted to the endpoint!")
             return fail(401, {no_session: true})
         }
-        const response = await fetch("http://localhost:8080/authentication/register/cancel", {
-            method:"POST",
+        const response = await fetch("http://localhost:8080/authentication/register", {
+            method: "DELETE",
             headers: {
                 "session": sessionId
             }
