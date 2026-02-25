@@ -53,7 +53,7 @@ export const actions = {
         })
 
         if (!response.ok) {
-            console.warn(response.status +": "+ response.statusText +". " + response.body)
+            console.warn(response.status +": "+ response.statusText.toString() +". " + await response.json())
             return fail(response.status)
         }
         const body = await response.json()
