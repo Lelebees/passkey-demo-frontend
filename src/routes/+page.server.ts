@@ -1,13 +1,70 @@
-export function load({ cookies }) {
+import type {Actions} from "./$types"
+import {fail, redirect} from "@sveltejs/kit";
+
+export function load({cookies}) {
 
 }
 
 export const actions = {
-    default: async ({cookies, request}) => {
-        await fetch("http://localhost:8080/authentication/login", {
+    start: async ({cookies}) => {
+        const response = await fetch("http://localhost:8080/authentication/login", {
             method: "POST",
-            headers: request.headers,
-            body: request.body
+            headers: {
+                "Content-Type": "application/json"
+            },
         })
+        if (!response.ok) {
+            console.warn(await response.json())
+            return fail(response.status)
+        }
+        const body = await response.json()
+        cookies.set("session", body.session, {path: "/"})
+        return {success: true, options: JSON.stringify(body.options)}
+    },
+
+    finish: async ({cookies, request}) => {
+        const sessionId = cookies.get("session")
+        if (!sessionId) {
+            return fail(401, {no_session: true})
+        }
+        const data = await request.json()
+        if (!data) {
+            return fail(400, {missing: true})
+        }
+        const response = await fetch("http://localhost:8080/authentication/login", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "session": sessionId,
+                "User-Agent": request.headers.get("User-Agent") ?? "svelte on node. client User-Agent not found"
+            },
+            body: JSON.stringify(data)
+        })
+
+        if (!response.ok) {
+            console.warn(response.status + ": " + response.statusText.toString() + ". " + JSON.stringify(await response.json()))
+            return fail(401)
+        }
+        const body = await response.json()
+        cookies.set("access_token", body.token, {path: "/"})
+        cookies.delete("session", {path: "/"})
+        return redirect(303, "/home")
+    },
+    cancel: async ({cookies}) => {
+        const sessionId = cookies.get("session")
+        if (!sessionId || sessionId === "undefined") {
+            console.warn("no session token was submitted to the endpoint!")
+            return fail(401, {no_session: true})
+        }
+        const response = await fetch("http://localhost:8080/authentication/login", {
+            method: "DELETE",
+            headers: {
+                "session": sessionId
+            }
+        })
+        if (response.ok) {
+            cookies.delete("session", {path: "/"})
+            return
+        }
     }
-}
+} satisfies Actions
