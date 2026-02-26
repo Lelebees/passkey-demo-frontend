@@ -26,7 +26,7 @@ export const actions = {
             return fail(response.status)
         }
         const body = await response.json()
-        cookies.set("session", body.session, {path: "/"})
+        cookies.set("session", body.session, {path: "/", maxAge: 900})
         return {success: true, options: JSON.stringify(body.options)}
     },
 
