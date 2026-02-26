@@ -38,28 +38,27 @@ export const actions = {
             return fail(401, {no_session: true})
         }
         const data = await request.json()
-        console.log(data)
         if (!data) {
             return fail(400, {missing: true})
         }
-        console.log("we're doing this")
         const response = await fetch("http://localhost:8080/authentication/register", {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
-                "session": sessionId
+                "session": sessionId,
+                "User-Agent": request.headers.get("User-Agent") ?? "svelte on node. client User-Agent not found"
             },
             body: JSON.stringify(data)
         })
 
         if (!response.ok) {
-            console.warn(response.status +": "+ response.statusText.toString() +". " + await response.json())
+            console.warn(response.status + ": " + response.statusText.toString() + ". " + await response.json())
             return fail(response.status)
         }
         const body = await response.json()
         cookies.set("access_token", body.token, {path: "/"})
-
-        redirect(303, "./home")
+        cookies.delete("session", {path: "/"})
+        redirect(303, "/home")
     },
     cancel: async ({cookies}) => {
         const sessionId = cookies.get("session")

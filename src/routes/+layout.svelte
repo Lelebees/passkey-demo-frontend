@@ -42,6 +42,7 @@
 
 	:global(.button:hover) {
 		background: lightgray;
+		cursor: pointer;
 	}
 
 	:global(a.button) {
