@@ -1,23 +1,17 @@
 <script lang="ts">
     import {enhance} from "$app/forms"
     import type {PageProps} from "./$types";
-    import type {ActionResult} from "@sveltejs/kit";
+    import {type ActionResult, redirect} from "@sveltejs/kit";
+    import {goto} from "$app/navigation";
 
     let {form}: PageProps = $props()
 
-    function getCredentials(result: ActionResult) {
+    async function getCredentials(result: ActionResult) {
         if (result.type !== 'success') {
             return;
         }
         const pubKey = PublicKeyCredential.parseRequestOptionsFromJSON(JSON.parse(result.data.options))
-        navigator.credentials.get({publicKey: pubKey})
-            .then(credential => {
-                console.log("Client successfully picked credentials.")
-                fetch("?/finish", {
-                    method: "POST",
-                    body: JSON.stringify(credential)
-                })
-            })
+        const credential = await navigator.credentials.get({publicKey: pubKey})
             .catch(error => {
                 console.warn("Caught exception while picking credentials, canceling operation.", error)
                 fetch("?/cancel", {
@@ -25,6 +19,17 @@
                     body: JSON.stringify(error)
                 })
             })
+        if (credential) {
+            console.log("Client successfully picked credentials.")
+            fetch("?/finish", {
+                method: "POST",
+                body: JSON.stringify(credential)
+            }).then(response => {
+                if (response.ok) {
+                    window.location.reload()
+                }
+            })
+        }
     }
 </script>
 

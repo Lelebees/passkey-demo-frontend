@@ -1,8 +1,16 @@
 import type {Actions} from "./$types"
 import {fail, redirect} from "@sveltejs/kit";
+import {isCookieValid} from "$lib/utils/tokenvalidator";
 
-export function load({cookies}) {
-
+export async function load({cookies, url}) {
+    const redirectTo = url.searchParams.get("redirectTo");
+    const accessToken = cookies.get("access_token");
+    if (isCookieValid(accessToken)) {
+        if (redirectTo) {
+            redirect(303, `/${redirectTo.slice(1)}`);
+        }
+        redirect(303, "/home");
+    }
 }
 
 export const actions = {

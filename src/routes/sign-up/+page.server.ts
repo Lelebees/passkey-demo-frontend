@@ -58,7 +58,7 @@ export const actions = {
         const body = await response.json()
         cookies.set("access_token", body.token, {path: "/"})
         cookies.delete("session", {path: "/"})
-        return redirect(303, "/home")
+        return redirect(303, "/home") //This doesnt work because the action isn't being called as a form action
     },
     cancel: async ({cookies}) => {
         const sessionId = cookies.get("session")

@@ -1,23 +1,17 @@
 <script lang="ts">
     import {enhance} from "$app/forms"
     import type {PageProps} from "./$types";
-    import type {ActionResult} from "@sveltejs/kit";
+    import {type ActionResult, redirect} from "@sveltejs/kit";
+    import {goto} from "$app/navigation";
 
     let {form}: PageProps = $props()
 
-    function createCredentials(result: ActionResult) {
+    async function createCredentials(result: ActionResult) {
         if (result.type !== 'success') {
             return;
         }
         const pubKey = PublicKeyCredential.parseCreationOptionsFromJSON(JSON.parse(result.data.options))
-        navigator.credentials.create({publicKey: pubKey})
-            .then(credential => {
-                console.log("Client successfully created credentials.")
-                fetch("?/finish", {
-                    method: "POST",
-                    body: JSON.stringify(credential)
-                })
-            })
+        const credential = await navigator.credentials.create({publicKey: pubKey})
             .catch(error => {
                 console.warn("Caught exception while creating credentials, canceling operation.", error)
                 fetch("?/cancel", {
@@ -25,6 +19,17 @@
                     body: JSON.stringify(error)
                 })
             })
+        if (credential) {
+            console.log("Client successfully created credentials.")
+            fetch("?/finish", {
+                method: "POST",
+                body: JSON.stringify(credential)
+            }).then(response => {
+                if (response.ok) {
+                    window.location.reload()
+                }
+            })
+        }
     }
 </script>
 
@@ -34,7 +39,8 @@
 
 <h1>Try the future</h1>
 
-<form method="POST" class="main-container" use:enhance={() => {return async ({result}) => createCredentials(result)}} action="?/start">
+<form method="POST" class="main-container" use:enhance={() => {return async ({result}) => createCredentials(result)}}
+      action="?/start">
     {#if form?.missing}<p>Email and display name are required.</p>{/if}
     {#if form?.success === false}<p>error occurred during validation</p>{/if}
     <label for="emailInput" hidden>E-mail address</label>
