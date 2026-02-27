@@ -1,6 +1,6 @@
 import type {Actions} from "./$types"
 import {fail, redirect} from "@sveltejs/kit";
-import {isCookieValid} from "$lib/utils/tokenvalidator";
+import {isCookieValid, setToken} from "$lib/utils/tokenvalidator";
 
 export async function load({cookies, url}) {
     const redirectTo = url.searchParams.get("redirectTo");
@@ -54,8 +54,8 @@ export const actions = {
             return fail(401)
         }
         const body = await response.json()
-        cookies.set("access_token", body.accessToken, {path: "/"})
-        cookies.set("refresh_token", body.refreshToken, {path: "/"})
+        setToken(cookies, "access_token", body.accessToken, {path: "/"})
+        setToken(cookies, "refresh_token", body.refreshToken, {path: "/"})
         cookies.delete("session", {path: "/"})
         return redirect(303, "/home")
     },

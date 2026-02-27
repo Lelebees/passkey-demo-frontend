@@ -1,6 +1,6 @@
 import type {Handle} from "@sveltejs/kit";
 import {redirect} from "@sveltejs/kit";
-import {isCookieValid} from "$lib/utils/tokenvalidator";
+import {isCookieValid, setToken} from "$lib/utils/tokenvalidator";
 
 const unprotectedURLs: string[] = ["/", "/sign-up", "/passkey-reset"];
 
@@ -26,7 +26,7 @@ export const handle: Handle = async ({event, resolve}) => {
         body: JSON.stringify(refreshToken)
     })
     if (response.ok) {
-        event.cookies.set("access_token", (await response.json()).accessToken, {path: "/"})
+        setToken(event.cookies, "access_token", (await response.json()).accessToken, {path: "/"})
         return resolve(event)
     }
     console.warn("Error attempting to refresh access token: ", response.status, response.statusText)
