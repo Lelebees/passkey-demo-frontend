@@ -1,10 +1,10 @@
 <script lang="ts">
+    import NavigationBar from "$lib/components/NavigationBar.svelte";
+
     let { children } = $props();
 </script>
 
-<nav>
-    <form method="POST" action="/sign-out"><button type="submit">Sign out</button></form>
-</nav>
+<NavigationBar/>
 
 {@render children()}
 

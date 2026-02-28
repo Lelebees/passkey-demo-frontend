@@ -1,5 +1,6 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.svg';
+	import Footer from "$lib/components/Footer.svelte";
 
 	let { children } = $props();
 </script>
@@ -9,6 +10,8 @@
 </svelte:head>
 
 {@render children()}
+
+<Footer/>
 
 <style>
 	:global(.main-container) {
@@ -63,5 +66,25 @@
 
 	:global(input) {
 		font-size: 16px;
+	}
+
+	:global(a) {
+		color: black;
+	}
+
+	:global(a:hover) {
+		color: gray;
+	}
+
+	:global(a[href^='http']::after) {
+		content: "\200b"/" (external)";
+		mask-image: url("$lib/assets/arrow-up-right-from-square.svg");
+		mask-size: cover;
+		display: inline-block;
+		width: 0.75em;
+		height: 0.75em;
+		margin-left: 0.25em;
+		vertical-align: text-top;
+		background-color: currentColor;
 	}
 </style>

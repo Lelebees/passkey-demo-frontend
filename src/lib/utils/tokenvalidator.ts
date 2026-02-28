@@ -1,7 +1,7 @@
 import type {Cookies} from "@sveltejs/kit";
 import jwt from "jsonwebtoken";
 
-export const seconds = 1000
+const seconds = 1000
 
 export function isTokenValid(cookie: string | undefined): boolean {
     if (!cookie){
