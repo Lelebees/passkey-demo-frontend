@@ -1,35 +1,33 @@
 import type {Actions} from "./$types"
 import {fail, redirect} from "@sveltejs/kit";
-import {setToken} from "$lib/utils/tokenvalidator";
+import {isTokenValid, setToken} from "$lib/utils/tokenvalidator";
+import {BACKEND_URL} from "$env/static/private";
 
-export function load({cookies}) {
-
+export async function load({cookies, url}) {
+    const redirectTo = url.searchParams.get("redirectTo");
+    const accessToken = cookies.get("access_token");
+    if (isTokenValid(accessToken)) {
+        if (redirectTo) {
+            redirect(303, `/${redirectTo.slice(1)}`);
+        }
+        redirect(303, "/home");
+    }
 }
 
 export const actions = {
-    start: async ({cookies, request}) => {
-        const data = await request.formData();
-        const email = data.get("email")
-        const displayName = data.get("displayName")
-        if (!email || !displayName) {
-            return fail(400, {email, displayName, missing: true})
-        }
-        const response = await fetch("http://localhost:8080/authentication/register", {
+    start: async ({cookies}) => {
+        const response = await fetch(BACKEND_URL + "/authentication/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                "email": email,
-                "displayName": displayName
-            })
         })
         if (!response.ok) {
             console.warn(await response.json())
-            return fail(response.status, {email, displayName})
+            return fail(response.status)
         }
         const body = await response.json()
-        cookies.set("session", body.sessionId, {path: "/"})
+        cookies.set("session", body.session, {path: "/", maxAge: 900})
         return {success: true, options: JSON.stringify(body.options)}
     },
 
@@ -42,7 +40,7 @@ export const actions = {
         if (!data) {
             return fail(400, {missing: true})
         }
-        const response = await fetch("http://localhost:8080/authentication/register", {
+        const response = await fetch(BACKEND_URL + "/authentication/login", {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -53,14 +51,14 @@ export const actions = {
         })
 
         if (!response.ok) {
-            console.warn(response.status + ": " + response.statusText.toString() + ". " + await response.json())
-            return fail(response.status)
+            console.warn(response.status + ": " + response.statusText.toString() + ". " + JSON.stringify(await response.json()))
+            return fail(401)
         }
         const body = await response.json()
         setToken(cookies, "access_token", body.accessToken, {path: "/"})
         setToken(cookies, "refresh_token", body.refreshToken, {path: "/"})
         cookies.delete("session", {path: "/"})
-        return redirect(303, "/home") //This doesnt work because the action isn't being called as a form action
+        return redirect(303, "/home")
     },
     cancel: async ({cookies}) => {
         const sessionId = cookies.get("session")
@@ -68,7 +66,7 @@ export const actions = {
             console.warn("no session token was submitted to the endpoint!")
             return fail(401, {no_session: true})
         }
-        const response = await fetch("http://localhost:8080/authentication/register", {
+        const response = await fetch(BACKEND_URL + "/authentication/login", {
             method: "DELETE",
             headers: {
                 "session": sessionId

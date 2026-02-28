@@ -1,6 +1,7 @@
 import type {Handle} from "@sveltejs/kit";
 import {redirect} from "@sveltejs/kit";
-import {isCookieValid, setToken} from "$lib/utils/tokenvalidator";
+import {isTokenValid, setToken} from "$lib/utils/tokenvalidator";
+import {BACKEND_URL} from "$env/static/private";
 
 const unprotectedURLs: string[] = ["/", "/sign-up", "/passkey-reset"];
 
@@ -9,16 +10,17 @@ export const handle: Handle = async ({event, resolve}) => {
         return resolve(event);
     }
     const accessToken = event.cookies.get("access_token");
-    if (isCookieValid(accessToken)) {
+    if (isTokenValid(accessToken)) {
         return resolve(event)
     }
     const refreshToken = event.cookies.get("refresh_token")
     const destinationUrl = event.url.pathname + event.url.search;
-    if (!isCookieValid(refreshToken)) {
+    const redirectLocation = event.url.pathname === "/home" ? "/" : `/?redirectTo=${destinationUrl}`
+    if (!isTokenValid(refreshToken)) {
         console.warn("refresh token invalid")
-        redirect(303, `/?redirectTo=${destinationUrl}`);
+        redirect(303, redirectLocation);
     }
-    const response = await fetch("http://localhost:8080/authentication/refresh", {
+    const response = await fetch(BACKEND_URL + "/authentication/refresh", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -29,6 +31,9 @@ export const handle: Handle = async ({event, resolve}) => {
         setToken(event.cookies, "access_token", (await response.json()).accessToken, {path: "/"})
         return resolve(event)
     }
+    if (response.status === 401) {
+        event.cookies.delete("refresh_token", {path: "/"})
+    }
     console.warn("Error attempting to refresh access token: ", response.status, response.statusText)
-    redirect(303, `/?redirectTo=${destinationUrl}`);
+    redirect(303, redirectLocation);
 };
