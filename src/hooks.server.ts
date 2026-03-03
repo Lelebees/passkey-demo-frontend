@@ -3,7 +3,7 @@ import {redirect} from "@sveltejs/kit";
 import {isTokenValid, setToken} from "$lib/utils/tokenvalidator";
 import {BACKEND_URL} from "$env/static/private";
 
-const unprotectedURLs: string[] = ["/", "/sign-up", "/passkey-reset"];
+const unprotectedURLs: string[] = ["/login", "/sign-up", "/passkey-reset"];
 
 export const handle: Handle = async ({event, resolve}) => {
     if (unprotectedURLs.includes(event.url.pathname.toString())) {
@@ -15,7 +15,7 @@ export const handle: Handle = async ({event, resolve}) => {
     }
     const refreshToken = event.cookies.get("refresh_token")
     const destinationUrl = event.url.pathname + event.url.search;
-    const redirectLocation = event.url.pathname === "/home" ? "/" : `/?redirectTo=${destinationUrl}`
+    const redirectLocation = event.url.pathname === "/" ? "/login" : `/login?redirectTo=${destinationUrl}`
     if (!isTokenValid(refreshToken)) {
         console.warn("refresh token invalid")
         redirect(303, redirectLocation);

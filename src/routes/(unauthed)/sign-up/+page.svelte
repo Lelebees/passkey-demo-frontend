@@ -26,6 +26,7 @@
                 body: JSON.stringify(credential)
             }).then(response => {
                 if (response.ok) {
+                    redirect(303, "/")
                     window.location.reload()
                 }
             })
@@ -34,7 +35,7 @@
 </script>
 
 <svelte:head>
-    <title>Sign Up</title>
+    <title>Sign Up | Passkey Demo</title>
 </svelte:head>
 
 <h1>Try the future</h1>

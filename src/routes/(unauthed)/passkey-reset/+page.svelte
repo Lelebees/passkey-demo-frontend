@@ -2,7 +2,7 @@
 </script>
 
 <svelte:head>
-    <title>Reset Passkey</title>
+    <title>Reset Passkey | Passkey Demo</title>
 </svelte:head>
 
 <h1>Recover Account</h1>

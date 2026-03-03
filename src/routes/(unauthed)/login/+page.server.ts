@@ -10,7 +10,7 @@ export async function load({cookies, url}) {
         if (redirectTo) {
             redirect(303, `/${redirectTo.slice(1)}`);
         }
-        redirect(303, "/home");
+        redirect(303, "/");
     }
 }
 
@@ -58,7 +58,7 @@ export const actions = {
         setToken(cookies, "access_token", body.accessToken, {path: "/"})
         setToken(cookies, "refresh_token", body.refreshToken, {path: "/"})
         cookies.delete("session", {path: "/"})
-        return redirect(303, "/home")
+        return redirect(303, "/")
     },
     cancel: async ({cookies}) => {
         const sessionId = cookies.get("session")

@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-    <title>Passkey Demo Login Page</title>
+    <title>Log in | Passkey Demo</title>
     <meta name="description" content="Passkey-only login page for a svelte demo app"/>
 </svelte:head>
 
