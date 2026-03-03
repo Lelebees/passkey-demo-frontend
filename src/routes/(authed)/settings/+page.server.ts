@@ -1,6 +1,6 @@
 import type {PageServerLoad} from "./$types"
 import {UserDto} from "$lib/types/UserDto";
-import {error} from "@sveltejs/kit";
+import {type Actions, error} from "@sveltejs/kit";
 import {BACKEND_URL} from "$env/static/private";
 
 export const load: PageServerLoad = async ({cookies}) => {
@@ -26,3 +26,24 @@ export const load: PageServerLoad = async ({cookies}) => {
         user: promise
     }
 }
+
+export const actions = {
+    updateUser: async (event) => {
+        const formData = await event.request.formData()
+        const accessToken = event.cookies.get("access_token")
+        const response = await fetch(BACKEND_URL + "/users/me", {
+            method: "PUT",
+            headers: {
+                "Authorization": "Bearer " + accessToken,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: formData.get("email"),
+                displayName: formData.get("displayName")
+            })
+        })
+        if (!response.ok) {
+            error(response.status, await response.json())
+        }
+    }
+} satisfies Actions

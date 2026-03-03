@@ -20,7 +20,7 @@
             <button type="submit" disabled>Save</button>
         </form>
     {:then user}
-        <form method="POST">
+        <form method="POST" action="?/updateUser">
             <label for="emailInput">E-mail address</label>
             <input id="emailInput" name="email" type="email" value="{user.email}" required>
             <label for="nameInput">Name</label>
