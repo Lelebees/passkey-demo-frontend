@@ -1,11 +1,14 @@
 <script lang="ts">
     import type {PasskeyDto} from "$lib/types/PasskeyDto";
+    import IconStack from "$lib/components/IconStack.svelte";
 
     let {passkey}: { passkey: PasskeyDto } = $props()
 </script>
 
 <div class="main">
-    <div class="icons">Icons</div>
+    <div style="align-content: center">
+        <IconStack bind:browser={passkey.browser} bind:platform={passkey.operatingSystem}/>
+    </div>
     <div class="text">
         <span class="titleSpan">{passkey.browser} on {passkey.operatingSystem}</span>
         <span>Registered: {passkey.createdAt}</span>
@@ -18,9 +21,9 @@
 <style>
     .main {
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         margin: auto;
-        width: 50vw;
+        width: max(50vw, 350px);
         border: solid black 2px;
         border-radius: 5px;
         gap: 4%;
@@ -30,10 +33,6 @@
     .text {
         display: flex;
         flex-direction: column;
-    }
-
-    .icons {
-        aspect-ratio: 1;
     }
 
     .keySpan {

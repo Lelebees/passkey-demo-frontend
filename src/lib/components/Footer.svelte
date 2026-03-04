@@ -15,5 +15,6 @@
         bottom: 0;
         gap: 1em;
         padding: 0.25em;
+        background-color: white;
     }
 </style>

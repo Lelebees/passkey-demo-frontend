@@ -50,7 +50,7 @@
     form {
         display: flex;
         flex-direction: column;
-        width: 50%;
+        width: max(50%, 350px);
         margin: auto;
         gap: 5px;
     }
