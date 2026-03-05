@@ -1,13 +1,14 @@
 import type {Transport} from "@sveltejs/kit";
+import type {SvelteDate} from "svelte/reactivity";
 
 export class PasskeyDto {
     id: string;
     browser: string;
     operatingSystem: string;
-    createdAt: Date;
+    createdAt: SvelteDate;
 
 
-    constructor(id: string, browser: string, operatingSystem: string, createdAt: Date) {
+    constructor(id: string, browser: string, operatingSystem: string, createdAt: SvelteDate) {
         this.id = id;
         this.browser = browser;
         this.operatingSystem = operatingSystem;

@@ -1,6 +1,6 @@
 <script lang="ts">
-
-    import PasskeyCard from "$lib/components/PasskeyCard.svelte";
+    import type {PageProps} from "./$types";
+    import PasskeyForm from "$lib/components/PasskeyForm.svelte";
 
     const {data}: PageProps = $props()
 </script>
@@ -30,11 +30,7 @@
 
         <h2>Passkeys</h2>
 
-        <div class="passkeys">
-            {#each user.passkeys as passkey}
-                <PasskeyCard passkey={passkey}></PasskeyCard>
-            {/each}
-        </div>
+        <PasskeyForm passkeys={user.passkeys}/>
     {/await}
 </main>
 
@@ -58,9 +54,5 @@
     form > button {
         align-self: flex-end;
         width: 25%;
-    }
-
-    .passkeys {
-        margin: 5px;
     }
 </style>

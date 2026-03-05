@@ -43,13 +43,18 @@ Source - https://stackoverflow.com/a/77934957
 Posted by brunnerh, modified by community. See post 'Timeline' for change history
 Retrieved 2026-03-04, License - CC BY-SA 4.0
 -->
-
-{#await import(`$lib/assets/browsers/${browserFile}.svg`) then {default: src}}
-    <img {src} alt="{browser} logo" width="50" height="50">
-{/await}
-{#await import(`$lib/assets/platforms/${platformFile}.svg`) then {default: src}}
-    <img {src} alt="{platform} logo" width="50" height="50">
-{/await}
-
+<div>
+    {#await import(`$lib/assets/browsers/${browserFile}.svg`) then {default: src}}
+        <img {src} alt="{browser} logo" width="30" height="30">
+    {/await}
+    {#await import(`$lib/assets/platforms/${platformFile}.svg`) then {default: src}}
+        <img {src} alt="{platform} logo" width="30" height="30">
+    {/await}
+</div>
 <style>
+    div {
+        align-content: center;
+        justify-items: center;
+        width: min-content;
+    }
 </style>

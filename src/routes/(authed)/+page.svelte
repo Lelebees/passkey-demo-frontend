@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-    <title>Passkeys | Passkey Demo</title>
+    <title>Explanation | Passkey Demo</title>
 </svelte:head>
 
 <main>
