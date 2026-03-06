@@ -11,6 +11,9 @@
 
 <style>
     nav {
+        position: fixed;
+        top: 0;
+        width: 100vw;
         display: flex;
         justify-content: end;
         gap: 1vw;

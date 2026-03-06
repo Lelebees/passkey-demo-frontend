@@ -8,24 +8,13 @@
         disableDelete = true
     }
 </script>
-<div class="form">
-    <a href="./settings/add-passkey" class="button active">Add passkey</a>
+
     <div>
-        {#each passkeys as passkey}
-            <PasskeyCard {passkey} disabled={disableDelete}></PasskeyCard>
+        {#each passkeys as passkey (passkey.id)}
+            <PasskeyCard {passkey} disabled={disableDelete}/>
         {/each}
     </div>
-</div>
 
 
 <style>
-    .form {
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 5px;
-    }
-
-    a {
-        align-self: end;
-    }
 </style>

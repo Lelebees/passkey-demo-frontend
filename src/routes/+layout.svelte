@@ -84,7 +84,15 @@
 		color: white;
 	}
 
+	:global(.button:disabled) {
+		cursor: not-allowed;
+	}
+
 	:global(input) {
 		font-size: 16px;
+	}
+
+	:global(main) {
+		margin-bottom: 50px;
 	}
 </style>

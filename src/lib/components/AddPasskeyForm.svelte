@@ -3,6 +3,8 @@
     import {enhance} from "$app/forms"
     import {goto} from "$app/navigation";
 
+    let {hide = $bindable()}: { hide: Function } = $props()
+
     async function createCredentials(result: ActionResult) {
         if (result.type !== 'success') {
             return;
@@ -30,35 +32,53 @@
         }
     }
 </script>
-
-<svelte:head>
-    <title>Add Passkey | Passkey Demo</title>
-</svelte:head>
-
-<main>
-    <h1>Add a new Passkey</h1>
-
+<!--TODO: fix esc key not being detected-->
+<div onclick={() => hide()} onkeyup={(event) => { if(event.key === "Escape") hide()}}>
     <form method="POST" use:enhance={() => {return async ({result}) => createCredentials(result)}}
-          action="?/start">
+          action="?/start" onclick={(event) => {event.stopPropagation()}}>
+        <h2>Add a new Passkey</h2>
         <label for="hintsInput">Where do you want to store the passkey?</label>
-        <select id="hintsInput">
+        <select id="hintsInput" name="hints">
             <option value="hybrid">On a different device</option>
             <option value="security-key">On a security key</option>
             <option value="client-device">On this device</option>
         </select>
         <button class="button active" type="submit">Add passkey</button>
     </form>
-</main>
+</div>
 
 <style>
-    main {
-        margin: auto;
+
+    div {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        background-color: #33333350;
+        z-index: 999;
     }
 
     form {
-        width: 50%;
-        margin: auto;
+        width: max(290px, 50%);
+        margin: 25vh auto auto;
         display: flex;
         flex-direction: column;
+        gap: 10px;
+        background-color: white;
+        border: solid gray 2px;
+        border-radius: 5px;
+        padding: 10px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    select {
+        font-size: 1em;
+    }
+
+    button {
+        width: 50%;
+        align-self: center;
     }
 </style>

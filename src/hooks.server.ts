@@ -17,7 +17,6 @@ export const handle: Handle = async ({event, resolve}) => {
     const destinationUrl = event.url.pathname + event.url.search;
     const redirectLocation = event.url.pathname === "/" ? "/login" : `/login?redirectTo=${destinationUrl}`
     if (!isTokenValid(refreshToken)) {
-        console.warn("refresh token invalid")
         redirect(303, redirectLocation);
     }
     const response = await fetch(BACKEND_URL + "/authentication/refresh", {

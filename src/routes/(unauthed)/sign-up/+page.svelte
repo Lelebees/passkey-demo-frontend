@@ -1,7 +1,7 @@
 <script lang="ts">
     import {enhance} from "$app/forms"
     import type {PageProps} from "./$types";
-    import {type ActionResult, redirect} from "@sveltejs/kit";
+    import {type ActionResult} from "@sveltejs/kit";
     import {goto} from "$app/navigation";
 
     let {form}: PageProps = $props()
@@ -27,7 +27,6 @@
             }).then(response => {
                 if (response.ok) {
                     goto("/")
-                    window.location.reload()
                 }
             })
         }
