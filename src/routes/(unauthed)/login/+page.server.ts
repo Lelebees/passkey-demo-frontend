@@ -15,7 +15,7 @@ export async function load({cookies, url}) {
 }
 
 export const actions = {
-    start: async ({cookies}) => {
+    start: async ({cookies, fetch}) => {
         const response = await fetch(BACKEND_URL + "/authentication/login", {
             method: "POST",
             headers: {
@@ -31,7 +31,7 @@ export const actions = {
         return {success: true, options: JSON.stringify(body.options)}
     },
 
-    finish: async ({cookies, request}) => {
+    finish: async ({cookies, request, fetch}) => {
         const sessionId = cookies.get("session")
         if (!sessionId) {
             return fail(401, {no_session: true})
@@ -60,7 +60,7 @@ export const actions = {
         cookies.delete("session", {path: "/"})
         return redirect(303, "/")
     },
-    cancel: async ({cookies}) => {
+    cancel: async ({cookies, fetch}) => {
         const sessionId = cookies.get("session")
         if (!sessionId || sessionId === "undefined") {
             console.warn("no session token was submitted to the endpoint!")

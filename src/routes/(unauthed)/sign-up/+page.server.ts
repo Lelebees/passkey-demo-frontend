@@ -8,7 +8,7 @@ export function load({cookies}) {
 }
 
 export const actions = {
-    start: async ({cookies, request}) => {
+    start: async ({cookies, request, fetch}) => {
         const data = await request.formData();
         const email = data.get("email")
         const displayName = data.get("displayName")
@@ -34,7 +34,7 @@ export const actions = {
         return {success: true, options: JSON.stringify(body.options)}
     },
 
-    finish: async ({cookies, request}) => {
+    finish: async ({cookies, request, fetch}) => {
         const sessionId = cookies.get("session")
         if (!sessionId) {
             return fail(401, {no_session: true})
@@ -63,7 +63,7 @@ export const actions = {
         cookies.delete("session", {path: "/"})
         return redirect(303, "/home") //This doesnt work because the action isn't being called as a form action
     },
-    cancel: async ({cookies}) => {
+    cancel: async ({cookies, fetch}) => {
         const sessionId = cookies.get("session")
         if (!sessionId || sessionId === "undefined") {
             console.warn("no session token was submitted to the endpoint!")

@@ -3,7 +3,7 @@ import type {UserDto} from "$lib/types/UserDto";
 import {error} from "@sveltejs/kit";
 import {BACKEND_URL} from "$env/static/private";
 
-export const load: PageServerLoad = async ({cookies}) => {
+export const load: PageServerLoad = async ({cookies, fetch}) => {
     const data = fetch(BACKEND_URL + "/users/me", {
         method: "GET",
         headers: {

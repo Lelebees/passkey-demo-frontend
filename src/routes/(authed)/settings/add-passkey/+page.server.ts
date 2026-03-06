@@ -3,7 +3,7 @@ import {fail} from "@sveltejs/kit";
 import {BACKEND_URL} from "$env/static/private";
 
 export const actions = {
-    start: async ({cookies, request}) => {
+    start: async ({cookies, request, fetch}) => {
         const data = await request.formData();
 
         const response = await fetch(BACKEND_URL + "/authentication/register", {

@@ -3,7 +3,7 @@ import {UserDto} from "$lib/types/UserDto";
 import {type Actions, error} from "@sveltejs/kit";
 import {BACKEND_URL} from "$env/static/private";
 
-export const load: PageServerLoad = async ({cookies}) => {
+export const load: PageServerLoad = async ({cookies, fetch}) => {
 
     const promise = fetch(BACKEND_URL + "/users/me", {
         method: "GET",
@@ -28,9 +28,9 @@ export const load: PageServerLoad = async ({cookies}) => {
 }
 
 export const actions = {
-    updateUser: async (event) => {
-        const formData = await event.request.formData()
-        const accessToken = event.cookies.get("access_token")
+    updateUser: async ({request, fetch, cookies}) => {
+        const formData = await request.formData()
+        const accessToken = cookies.get("access_token")
         const response = await fetch(BACKEND_URL + "/users/me", {
             method: "PUT",
             headers: {
