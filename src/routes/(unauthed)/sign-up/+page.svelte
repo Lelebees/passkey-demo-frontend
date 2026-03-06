@@ -26,7 +26,7 @@
                 body: JSON.stringify(credential)
             }).then(response => {
                 if (response.ok) {
-                    redirect(303, "/")
+                    goto("/")
                     window.location.reload()
                 }
             })

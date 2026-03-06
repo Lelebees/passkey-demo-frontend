@@ -3,39 +3,29 @@
     import PasskeyCard from "$lib/components/PasskeyCard.svelte";
 
     let {passkeys = $bindable()}: { passkeys: PasskeyDto[] } = $props()
+    let disableDelete = $state(false)
+    if (passkeys.length === 1) {
+        disableDelete = true
+    }
 </script>
-
-<form>
-    <div class="controls">
-        <button type="submit"><i class="fa fa-trash" style="color: white;"></i> Delete</button>
-        <a href="./settings/add-passkey">Add passkey</a>
-    </div>
+<div class="form">
+    <a href="./settings/add-passkey" class="button active">Add passkey</a>
     <div>
         {#each passkeys as passkey}
-            <PasskeyCard {passkey}></PasskeyCard>
+            <PasskeyCard {passkey} disabled={disableDelete}></PasskeyCard>
         {/each}
     </div>
-</form>
+</div>
 
 
 <style>
-    .controls {
+    .form {
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
         margin-bottom: 5px;
     }
 
-
-    button {
-        font-size: 1em;
-        color: white;
-        border: solid darkred 1px;
-        border-radius: 5px;
-        background-color: firebrick;
-    }
-
-    button:hover {
-        background-color: darkred;
-        cursor: pointer;
+    a {
+        align-self: end;
     }
 </style>

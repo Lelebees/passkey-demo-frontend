@@ -17,7 +17,7 @@
             <input id="emailInput" name="email" type="email" disabled>
             <label for="nameInput">Name</label>
             <input id="nameInput" name="displayName" type="text" disabled>
-            <button type="submit" disabled>Save</button>
+            <button type="submit" disabled class="button active">Save</button>
         </form>
     {:then user}
         <form method="POST" action="?/updateUser">
@@ -25,7 +25,7 @@
             <input id="emailInput" name="email" type="email" value="{user.email}" required>
             <label for="nameInput">Name</label>
             <input id="nameInput" name="displayName" type="text" value="{user.displayName}" required>
-            <button type="submit">Save</button>
+            <button type="submit" class="button active">Save</button>
         </form>
 
         <h2>Passkeys</h2>

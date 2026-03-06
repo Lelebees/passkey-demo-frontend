@@ -48,26 +48,6 @@
 		cursor: pointer;
 	}
 
-	:global(a.button) {
-		color: black;
-		text-decoration: none;
-		line-height: max(40px, 1vh);
-	}
-
-	:global(.active) {
-		background: green;
-		border-color: forestgreen;
-		color: white;
-	}
-
-	:global(.active:hover) {
-		background: darkgreen;
-	}
-
-	:global(input) {
-		font-size: 16px;
-	}
-
 	:global(a) {
 		color: black;
 	}
@@ -86,5 +66,25 @@
 		margin-left: 0.25em;
 		vertical-align: text-top;
 		background-color: currentColor;
+	}
+
+	:global(a.button) {
+		text-decoration: none;
+		line-height: max(40px, 1vh);
+	}
+
+	:global(.active) {
+		background: green;
+		border-color: forestgreen;
+		color: white;
+	}
+
+	:global(.active:hover) {
+		background: darkgreen;
+		color: white;
+	}
+
+	:global(input) {
+		font-size: 16px;
 	}
 </style>
