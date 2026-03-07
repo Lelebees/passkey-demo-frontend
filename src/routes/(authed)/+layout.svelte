@@ -1,5 +1,5 @@
 <script lang="ts">
-    import NavigationBar from "$lib/components/NavigationBar.svelte";
+    import NavigationBar from "$lib/components/Navigation/NavigationBar.svelte";
 
     let { children } = $props();
 </script>

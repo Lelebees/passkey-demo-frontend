@@ -17,4 +17,7 @@
 
 
 <style>
+    div {
+        gap: 5px;
+    }
 </style>

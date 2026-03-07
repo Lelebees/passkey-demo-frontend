@@ -52,7 +52,7 @@
     }
 
     button:disabled > i {
-        color: #c34141;
+        color: #696969;
     }
 
     button {

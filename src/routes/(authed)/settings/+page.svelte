@@ -49,6 +49,7 @@
         display: flex;
         flex-direction: column;
         margin-bottom: 5px;
+        gap: 5px;
     }
 
     button {
