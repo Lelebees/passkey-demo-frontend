@@ -13,14 +13,14 @@
         const credential = await navigator.credentials.create({publicKey: pubKey})
             .catch(error => {
                 console.warn("Caught exception while creating credentials, canceling operation.", error)
-                fetch("/settings/add-passkey?/cancel", {
+                fetch("/settings/passkeys?/cancelAdd", {
                     method: "POST",
                     body: JSON.stringify(error)
                 })
             })
         if (credential) {
             console.log("Client successfully created credentials.")
-            fetch("/settings/add-passkey?/finish", {
+            fetch("/settings/passkeys?/finishAdd", {
                 method: "POST",
                 body: JSON.stringify(credential)
             }).then(response => {
@@ -33,10 +33,10 @@
     }
 </script>
 <!--TODO: fix focus escape using tab going out of element-->
-<svelte:window onkeyup={(event) => { event.key === "Escape" && hide()}}/>
+<svelte:window onkeyup={(event) => {event.key === "Escape" && hide()}}/>
 <div onclick={() => hide()}>
     <form method="POST" use:enhance={() => {return async ({result}) => createCredentials(result)}}
-          action="/settings/add-passkey?/start" onclick={(event) => {event.stopPropagation()}}>
+          action="/settings/passkeys?/startAdd" onclick={(event) => {event.stopPropagation()}}>
         <h2>Add a new Passkey</h2>
         <label for="hintsInput">Where do you want to store the passkey?</label>
         <select id="hintsInput" name="hints">

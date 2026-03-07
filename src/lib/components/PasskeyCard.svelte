@@ -2,17 +2,19 @@
     import type {PasskeyDto} from "$lib/types/PasskeyDto";
     import IconStack from "$lib/components/IconStack.svelte";
     import Time from "svelte-time";
+    import {enhance} from "$app/forms";
 
     let {passkey = $bindable(), disabled = $bindable()}: { passkey: PasskeyDto, disabled: boolean } = $props()
 </script>
 
-<form method="POST" action="?delete">
+<form method="POST" action="/settings/passkeys?/delete" use:enhance>
     <IconStack bind:browser={passkey.browser} bind:platform={passkey.operatingSystem}/>
     <div>
         <span class="titleSpan">{passkey.browser} on {passkey.operatingSystem}</span>
         <span>Registered: <Time timestamp={passkey.createdAt}/></span>
         <span class="keySpan">Id: {passkey.id}</span>
     </div>
+    <input name="passkeyId" value="{passkey.id}" hidden/>
     <button type="submit" aria-label="Delete Passkey" {disabled}><i class="fa fa-trash fa-2x"></i></button>
 </form>
 
