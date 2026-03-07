@@ -21,7 +21,7 @@
     }
 
     button {
-        font-family: serif;
+        font-family: sans-serif;
         font-size: medium;
         padding: 10px 20px;
         background-color: #ffffff;
